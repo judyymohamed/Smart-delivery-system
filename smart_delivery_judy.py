@@ -1,7 +1,10 @@
+# Classes
+
+    # Create Classs
+
 import copy
 
 
-# Delivery address class
 class DeliveryAddress:
     def __init__(self, city: str, street: str, building_number: int):
         self.City = city
@@ -12,7 +15,6 @@ class DeliveryAddress:
         return str(self.BuildingNumber) + " " + self.Street + ", " + self.City
 
 
-# Shipment class
 class Shipment:
     def __init__(self, tracking_code: str, description: str, weight: float,
                  delivery_fee: float, destination: DeliveryAddress):
@@ -77,7 +79,6 @@ class Shipment:
         print("Estimated Cost: %g EGP" % self.EstimatedCost)
 
 
-# Delivery center class (max 10 shipments)
 class DeliveryCenter:
     def __init__(self):
         self.__shipments = [None] * 10
@@ -101,54 +102,59 @@ class DeliveryCenter:
         return False
 
 
-# ---------- Main ----------
-center = DeliveryCenter()
+# main
+def main():
+    # Console Application Code
+    center = DeliveryCenter()
 
-for i in range(3):
-    print("Enter Shipment", i + 1, "Data")
-    tracking_code: str = input("Tracking Code: ")
-    description: str = input("Description: ")
-    weight: float = float(input("Weight: "))
-    delivery_fee: float = float(input("Delivery Fee: "))
-    city: str = input("City: ")
-    street: str = input("Street: ")
-    building_number: int = int(input("Building Number: "))
+    for i in range(3):
+        print("Enter Shipment", i + 1, "Data")
+        tracking_code: str = input("Tracking Code: ")
+        description: str = input("Description: ")
+        weight: float = float(input("Weight: "))
+        delivery_fee: float = float(input("Delivery Fee: "))
+        city: str = input("City: ")
+        street: str = input("Street: ")
+        building_number: int = int(input("Building Number: "))
 
-    address = DeliveryAddress(city, street, building_number)
-    shipment = Shipment(tracking_code, description, weight, delivery_fee, address)
+        address = DeliveryAddress(city, street, building_number)
+        shipment = Shipment(tracking_code, description, weight, delivery_fee, address)
 
-    if center.AddShipment(shipment):
-        print()
-        print("Shipment added successfully.")
-        print()
+        if center.AddShipment(shipment):
+            print()
+            print("Shipment added successfully.")
+            print()
 
-print("--- All Shipments")
-for i in range(3):
-    shipment = center[i]
-    if shipment is not None:
-        shipment.PrintShipment()
+    print("--- All Shipments")
+    for i in range(3):
+        shipment = center[i]
+        if shipment is not None:
+            shipment.PrintShipment()
 
-print()
-search_code: str = input("Enter a tracking code to search: ")
+    print()
+    search_code: str = input("Enter a tracking code to search: ")
 
-found = None
-for i in range(10):
-    shipment = center[i]
-    if shipment is not None and shipment.TrackingCode == search_code:
-        found = shipment
-        break
+    found = None
+    for i in range(10):
+        shipment = center[i]
+        if shipment is not None and shipment.TrackingCode == search_code:
+            found = shipment
+            break
 
-if found is not None:
-    print("Shipment found:", found.TrackingCode, "-", found.Description)
-else:
-    print("Shipment not found.")
+    if found is not None:
+        print("Shipment found:", found.TrackingCode, "-", found.Description)
+    else:
+        print("Shipment not found.")
 
-# copy of the address
-print()
-print("--- DeliveryAddress Copy")
-original = center[0].Destination
-copied = copy.copy(original)
-copied.City = "Giza"
-copied.BuildingNumber = 25
-print("Original:", original.GetFullAddress())
-print("Copy:", copied.GetFullAddress())
+    # copy of the address
+    print()
+    print("--- DeliveryAddress Copy")
+    original = center[0].Destination
+    copied = copy.copy(original)
+    copied.City = "Giza"
+    copied.BuildingNumber = 25
+    print("Original:", original.GetFullAddress())
+    print("Copy:", copied.GetFullAddress())
+
+
+main()
